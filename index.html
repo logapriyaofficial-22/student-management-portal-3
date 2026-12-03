@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,73 +10,51 @@
 
 <body>
 
-    <header>
-        <h1>Student Management Portal</h1>
+<header>
+    <h1>Student Management Portal</h1>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#students">Students</a>
-            <section id="courses">
-    <h2>Our Courses</h2>
-    <p>Explore the courses offered by our institution.</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="students.html">Students</a>
+        <a href="register.html">Registration</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to Student Management Portal</h2>
+    <p>Manage students, courses and attendance easily.</p>
+    <a href="students.html">
+        <button type="button">Explore Dashboard</button>
+    </a>
 </section>
-            <a href="#attendance">Attendance</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
 
-    <section id="home" class="hero">
-        <h2>Welcome to Student Management Portal</h2>
-        <p>Manage students, courses and attendance easily.</p>
-        <button type="button" onclick="document.getElementById('dashboard').scrollIntoView({behavior: 'smooth'})">
-    Explore Dashboard
-</button>
-    </section>
+<section class="dashboard">
+    <h2>Dashboard Overview</h2>
 
-    <section id="dashboard" class="dashboard">
-        <h2>Dashboard Overview</h2>
-
-        <div class="container">
-            <div class="card">
-                <h3>Total Students</h3>
-                <p>250</p>
-            </div>
-
-            <div class="card">
-                <h3>Total Courses</h3>
-                <p>12</p>
-            </div>
-
-            <div class="card">
-                <h3>Attendance</h3>
-                <p>95%</p>
-            </div>
+    <div class="container">
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>250</p>
         </div>
-    </section>
 
-    <section id="students">
-        <h2>Student Information</h2>
-        <p>View and manage student details.</p>
-    </section>
+        <div class="card">
+            <h3>Total Courses</h3>
+            <p>12</p>
+        </div>
 
-    <section id="courses">
-        <h2>Available Courses</h2>
-        <p>Explore the courses offered by our institution.</p>
-    </section>
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>95%</p>
+        </div>
+    </div>
+</section>
 
-    <section id="attendance">
-        <h2>Attendance Management</h2>
-        <p>Track student attendance records.</p>
-    </section>
-
-    <section id="contact">
-        <h2>Contact Us</h2>
-        <p>Email: support@studentportal.com</p>
-    </section>
-
-    <footer>
-        <p>© 2026 Student Management Portal. All Rights Reserved.</p>
-    </footer>
+<footer>
+    <p>© 2026 Student Management Portal. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
