@@ -1,0 +1,24 @@
+
+[
+  {
+    "rollNo": "26IT001",
+    "name": "Aarav Kumar",
+    "email": "aarav@gmail.com",
+    "department": "Information Technology",
+    "year": 1
+  },
+  {
+    "rollNo": "26IT002",
+    "name": "Meera S",
+    "email": "meera@gmail.com",
+    "department": "Information Technology",
+    "year": 1
+  },
+  {
+    "rollNo": "26IT003",
+    "name": "Kavin Raj",
+    "email": "kavin@gmail.com",
+    "department": "Computer Science",
+    "year": 1
+  }
+]
