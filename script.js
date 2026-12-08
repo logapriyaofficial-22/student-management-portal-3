@@ -3,19 +3,20 @@ const STORAGE_KEY = "studentRecords";
 
 let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-// Save students
+// Save student records
 function saveStudents() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
 }
 
-// Display students
-function displayStudents() {
+// Display students dynamically
+function displayStudents(records = students) {
     const table = document.getElementById("studentTableBody");
     if (!table) return;
 
     table.innerHTML = "";
 
-    students.forEach((student, index) => {
+    records.forEach(student => {
+        const index = students.indexOf(student);
         const row = document.createElement("tr");
 
         [
@@ -47,7 +48,7 @@ function displayStudents() {
     });
 }
 
-// Registration
+// Student registration
 const registrationForm = document.getElementById("registrationForm");
 
 if (registrationForm) {
@@ -93,6 +94,7 @@ function deleteStudent(index) {
         students.splice(index, 1);
         saveStudents();
         displayStudents();
+
         alert("Student deleted successfully!");
     }
 }
@@ -141,29 +143,7 @@ if (searchInput) {
             student.rollNo.toLowerCase().includes(keyword)
         );
 
-        const table = document.getElementById("studentTableBody");
-
-        if (table) {
-            table.innerHTML = "";
-
-            filtered.forEach(student => {
-                const row = document.createElement("tr");
-
-                [
-                    student.rollNo,
-                    student.name,
-                    student.email,
-                    student.department,
-                    student.year
-                ].forEach(value => {
-                    const cell = document.createElement("td");
-                    cell.textContent = value;
-                    row.appendChild(cell);
-                });
-
-                table.appendChild(row);
-            });
-        }
+        displayStudents(filtered);
     });
 }
 
@@ -197,65 +177,63 @@ function calculateGPA() {
     }
 }
 
-// Welcome message
+// Dynamic welcome message
 const welcome = document.getElementById("welcomeMessage");
 
 if (welcome) {
     welcome.textContent = "Welcome to Student Management Portal!";
 }
 
-// Fetch JSON from students.json
+// Fetch JSON data with loading and error handling
 async function fetchStudentData() {
+    const output = document.getElementById("apiOutput");
+
+    if (!output) return;
+
     try {
+        // Loading message
+        output.textContent = "Loading student data... Please wait.";
+
         const response = await fetch("students.json");
 
         if (!response.ok) {
-            throw new Error("Unable to load students.json");
+            throw new Error("Failed to load student data.");
         }
 
         const data = await response.json();
 
-        console.log("Student JSON Data:", data);
-
-        const output = document.getElementById("apiOutput");
-
-        if (output) {
-            output.innerHTML = "";
-
-            data.forEach(student => {
-                const item = document.createElement("p");
-
-                item.textContent =
-                    student.rollNo + " - " +
-                    student.name + " - " +
-                    student.email;
-
-                output.appendChild(item);
-            });
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid JSON data format.");
         }
 
+        // Clear loading message
+        output.innerHTML = "";
+
+        if (data.length === 0) {
+            output.textContent = "No student records found.";
+            return;
+        }
+
+        // Display fetched JSON data
+        data.forEach(student => {
+            const item = document.createElement("p");
+
+            item.textContent =
+                student.rollNo + " - " +
+                student.name + " - " +
+                student.email;
+
+            output.appendChild(item);
+        });
+
     } catch (error) {
-        console.error("Error:", error);
-        alert("Unable to fetch student JSON data!");
+        console.error("Fetch Error:", error);
+
+        output.textContent =
+            "Error: Unable to load student data. Please try again.";
     }
-}
-
-// Export JSON
-function exportStudents() {
-    const blob = new Blob(
-        [JSON.stringify(students, null, 4)],
-        { type: "application/json" }
-    );
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "student-records.json";
-    link.click();
-
-    URL.revokeObjectURL(url);
 }
 
 // Display existing records
 displayStudents();
+
