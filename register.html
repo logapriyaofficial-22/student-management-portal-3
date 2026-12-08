@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,31 +30,36 @@
 <section>
     <h2>Registration Form</h2>
 
-    <form>
-        <input type="text" placeholder="Enter Full Name" required>
+    <form id="registrationForm">
 
-        <input type="email" placeholder="Enter Email Address" required>
+        <input type="text" id="studentName"
+        placeholder="Enter Full Name" required>
 
-        <input type="text" placeholder="Enter Student ID" required>
+        <input type="email" id="email"
+        placeholder="Enter Email Address" required>
 
-        <input type="tel" placeholder="Enter Phone Number" required>
+        <input type="text" id="rollNo"
+        placeholder="Enter Student ID" required>
 
-        <select required>
+        <input type="tel" id="phone"
+        placeholder="Enter Phone Number" required>
+
+        <select id="department" required>
             <option value="">Select Department</option>
-            <option>CSE</option>
-            <option>IT</option>
-            <option>ECE</option>
-            <option>EEE</option>
-            <option>Mechanical</option>
-            <option>Civil</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="Civil">Civil</option>
         </select>
 
-        <select required>
+        <select id="year" required>
             <option value="">Select Year</option>
-            <option>First Year</option>
-            <option>Second Year</option>
-            <option>Third Year</option>
-            <option>Final Year</option>
+            <option value="First Year">First Year</option>
+            <option value="Second Year">Second Year</option>
+            <option value="Third Year">Third Year</option>
+            <option value="Final Year">Final Year</option>
         </select>
 
         <button type="submit">Register Now</button>
@@ -64,5 +70,6 @@
     <p>Student Management Portal © 2026</p>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
