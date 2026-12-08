@@ -1,16 +1,14 @@
 
-
 const STORAGE_KEY = "studentRecords";
 
-// Load student records
 let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-// Save student records
+// Save students
 function saveStudents() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
 }
 
-// Display students dynamically
+// Display students
 function displayStudents() {
     const table = document.getElementById("studentTableBody");
     if (!table) return;
@@ -20,23 +18,36 @@ function displayStudents() {
     students.forEach((student, index) => {
         const row = document.createElement("tr");
 
-        row.innerHTML = `
-            <td>${student.rollNo}</td>
-            <td>${student.name}</td>
-            <td>${student.email}</td>
-            <td>${student.department}</td>
-            <td>${student.year}</td>
-            <td>
-                <button onclick="editStudent(${index})">Edit</button>
-                <button onclick="deleteStudent(${index})">Delete</button>
-            </td>
-        `;
+        [
+            student.rollNo,
+            student.name,
+            student.email,
+            student.department,
+            student.year
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const actions = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.onclick = () => editStudent(index);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = () => deleteStudent(index);
+
+        actions.append(editButton, deleteButton);
+        row.appendChild(actions);
 
         table.appendChild(row);
     });
 }
 
-// Student registration
+// Registration
 const registrationForm = document.getElementById("registrationForm");
 
 if (registrationForm) {
@@ -52,8 +63,7 @@ if (registrationForm) {
         };
 
         if (!student.rollNo || !student.name ||
-            !student.email || !student.department ||
-            !student.year) {
+            !student.email || !student.department || !student.year) {
             alert("Please fill all fields!");
             return;
         }
@@ -70,10 +80,10 @@ if (registrationForm) {
 
         students.push(student);
         saveStudents();
+        displayStudents();
 
         alert("Student registered successfully!");
         registrationForm.reset();
-        displayStudents();
     });
 }
 
@@ -87,7 +97,7 @@ function deleteStudent(index) {
     }
 }
 
-// Edit complete student details
+// Edit student
 function editStudent(index) {
     const student = students[index];
 
@@ -98,7 +108,7 @@ function editStudent(index) {
     if (email === null || !email.trim()) return;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-        alert("Enter a valid email address!");
+        alert("Enter a valid email!");
         return;
     }
 
@@ -116,7 +126,7 @@ function editStudent(index) {
     saveStudents();
     displayStudents();
 
-    alert("Student details updated successfully!");
+    alert("Student details updated!");
 }
 
 // Search student
@@ -125,6 +135,7 @@ const searchInput = document.getElementById("searchStudent");
 if (searchInput) {
     searchInput.addEventListener("input", function() {
         const keyword = this.value.toLowerCase();
+
         const filtered = students.filter(student =>
             student.name.toLowerCase().includes(keyword) ||
             student.rollNo.toLowerCase().includes(keyword)
@@ -178,53 +189,73 @@ function calculateGPA() {
         totalCredits += credit;
     }
 
-    const gpa = totalPoints / totalCredits;
     const result = document.getElementById("gpaResult");
 
     if (result) {
-        result.textContent = "Your GPA is: " + gpa.toFixed(2);
+        result.textContent =
+            "Your GPA is: " + (totalPoints / totalCredits).toFixed(2);
     }
 }
 
-// Dynamic welcome message
+// Welcome message
 const welcome = document.getElementById("welcomeMessage");
 
 if (welcome) {
     welcome.textContent = "Welcome to Student Management Portal!";
 }
 
-// Fetch API
+// Fetch JSON from students.json
 async function fetchStudentData() {
     try {
-        const response = await fetch(
-            "https://jsonplaceholder.typicode.com/users"
-        );
+        const response = await fetch("students.json");
 
         if (!response.ok) {
-            throw new Error("Failed to fetch data");
+            throw new Error("Unable to load students.json");
         }
 
         const data = await response.json();
 
-        console.log("Fetched JSON Data:", data);
+        console.log("Student JSON Data:", data);
 
         const output = document.getElementById("apiOutput");
 
         if (output) {
             output.innerHTML = "";
 
-            data.forEach(user => {
+            data.forEach(student => {
                 const item = document.createElement("p");
-                item.textContent = user.name + " - " + user.email;
+
+                item.textContent =
+                    student.rollNo + " - " +
+                    student.name + " - " +
+                    student.email;
+
                 output.appendChild(item);
             });
         }
 
     } catch (error) {
         console.error("Error:", error);
-        alert("Unable to fetch data!");
+        alert("Unable to fetch student JSON data!");
     }
 }
 
-// Display existing student records
+// Export JSON
+function exportStudents() {
+    const blob = new Blob(
+        [JSON.stringify(students, null, 4)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "student-records.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+// Display existing records
 displayStudents();
