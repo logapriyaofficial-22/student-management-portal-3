@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>GPA Calculator</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="students.html">Students</a>
+            <a href="gpa.html">GPA Calculator</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Calculate Your GPA</h2>
+
+        <label>Subject 1 Grade:</label>
+        <input type="number" class="grade" min="0" max="10">
+
+        <label>Subject 1 Credit:</label>
+        <input type="number" class="credit" min="1">
+
+        <label>Subject 2 Grade:</label>
+        <input type="number" class="grade" min="0" max="10">
+
+        <label>Subject 2 Credit:</label>
+        <input type="number" class="credit" min="1">
+
+        <label>Subject 3 Grade:</label>
+        <input type="number" class="grade" min="0" max="10">
+
+        <label>Subject 3 Credit:</label>
+        <input type="number" class="credit" min="1">
+
+        <button onclick="calculateGPA()">Calculate GPA</button>
+
+        <h3 id="gpaResult"></h3>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
