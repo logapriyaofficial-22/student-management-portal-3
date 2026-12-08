@@ -1,9 +1,11 @@
 
+
 const STORAGE_KEY = "studentRecords";
 
 // Load student records
 let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
+// Save student records
 function saveStudents() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
 }
@@ -35,8 +37,7 @@ function displayStudents() {
 }
 
 // Student registration
-const registrationForm =
-    document.getElementById("registrationForm");
+const registrationForm = document.getElementById("registrationForm");
 
 if (registrationForm) {
     registrationForm.addEventListener("submit", function(event) {
@@ -82,10 +83,11 @@ function deleteStudent(index) {
         students.splice(index, 1);
         saveStudents();
         displayStudents();
+        alert("Student deleted successfully!");
     }
 }
 
-// Edit student
+// Edit complete student details
 function editStudent(index) {
     const student = students[index];
 
@@ -95,13 +97,26 @@ function editStudent(index) {
     const email = prompt("Enter email:", student.email);
     if (email === null || !email.trim()) return;
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        alert("Enter a valid email address!");
+        return;
+    }
+
+    const department = prompt("Enter department:", student.department);
+    if (department === null || !department.trim()) return;
+
+    const year = prompt("Enter year:", student.year);
+    if (year === null || !year.trim()) return;
+
     student.name = name.trim();
     student.email = email.trim();
+    student.department = department.trim();
+    student.year = year.trim();
 
     saveStudents();
     displayStudents();
 
-    alert("Student details updated!");
+    alert("Student details updated successfully!");
 }
 
 // Search student
@@ -110,7 +125,6 @@ const searchInput = document.getElementById("searchStudent");
 if (searchInput) {
     searchInput.addEventListener("input", function() {
         const keyword = this.value.toLowerCase();
-
         const filtered = students.filter(student =>
             student.name.toLowerCase().includes(keyword) ||
             student.rollNo.toLowerCase().includes(keyword)
@@ -124,9 +138,13 @@ if (searchInput) {
             filtered.forEach(student => {
                 const row = document.createElement("tr");
 
-                [student.rollNo, student.name,
-                 student.email, student.department,
-                 student.year].forEach(value => {
+                [
+                    student.rollNo,
+                    student.name,
+                    student.email,
+                    student.department,
+                    student.year
+                ].forEach(value => {
                     const cell = document.createElement("td");
                     cell.textContent = value;
                     row.appendChild(cell);
@@ -161,7 +179,6 @@ function calculateGPA() {
     }
 
     const gpa = totalPoints / totalCredits;
-
     const result = document.getElementById("gpaResult");
 
     if (result) {
